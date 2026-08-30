@@ -1,5 +1,7 @@
+from colorama import Fore,Style,init
 arr=[]
-b=-1        
+b=None
+c=0        
 g=int(input("Enter 1 for Bubble sort, and 2 for Insertion sort= "))
 if g==1:
     while b!=0:
@@ -14,7 +16,10 @@ if g==1:
             if arr[j]>arr[j+1]:
                 arr[j],arr[j+1]=arr[j+1],arr[j]
                 swapped=True
-            print(arr,"this is step",j+1)
+            c=c+1
+            display = arr.copy()
+            display[j + 1] = Fore.GREEN + str(display[j + 1]) + Style.RESET_ALL
+            print("[" + ", ".join(map(str, display)) + "]", "this is step", j + 1)
         if swapped!=True:
             break
     print("Bubble sort")
@@ -32,7 +37,8 @@ elif g==2:
             j=j-1
         arr[j+1]=key
         if i<=n:
-            print(arr,"this is step",i)
+            c=c+1
+            print(arr,"this is step",c)
     print("Insertion sort")
 else:
     print("KERNAL ERROR! \nrestart program")
